@@ -10,7 +10,7 @@ require('modus-themes').setup({
   sign_column_background = false,
 
   styles = {
-    functions = { italic = true },
+    functions = { italic = false },
     keywords = { italic = false }
   },
 
@@ -20,7 +20,10 @@ require('modus-themes').setup({
 
   on_highlights = function(highlight, color)
     highlight.Boolean              = { fg = color.green }
-    highlight.Comment              = { fg = color.border, italic = true }
+    highlight.Comment              = { fg = color.border }
+    highlight['@markup.italic']    = { fg = color.magenta_warmer }
+    highlight['@markup.quote']     = { fg = color.fg_dim }
+    highlight.LspInlayHint         = { fg = color.border, bg = color.bg_main }
     highlight.Whitespace           = { fg = color.border }
     highlight.LineNrSep            = { fg = color.border }
     -- highlight.MsgArea = { fg = color.fg_status_line_active, bg = color.bg_status_line_active }
@@ -42,10 +45,10 @@ require('modus-themes').setup({
     highlight.GitSignsStagedDelete = { fg = color.red, bg = color.none }
     highlight.CursorLineNr         = { fg = color.fg_main, bg = color.none }
 
-    highlight.TodoHighlight        = { fg = color.gold, bg = 'none', bold = true, italic = true, nocombine = true, }
-    highlight.FixHighlight         = { fg = color.red_intense, bg = 'none', bold = true, italic = true, nocombine = true, }
-    highlight.NoteHighlight        = { fg = color.blue_intense, bg = 'none', bold = true, italic = true, nocombine = true, }
-    highlight.InfoHighlight        = { fg = color.green_intense, bg = 'none', bold = true, italic = true, nocombine = true, }
+    highlight.TodoHighlight        = { fg = color.gold, bg = 'none', bold = true, nocombine = true, }
+    highlight.FixHighlight         = { fg = color.red_intense, bg = 'none', bold = true, nocombine = true, }
+    highlight.NoteHighlight        = { fg = color.blue_intense, bg = 'none', bold = true, nocombine = true, }
+    highlight.InfoHighlight        = { fg = color.green_intense, bg = 'none', bold = true, nocombine = true, }
   end,
 })
 
