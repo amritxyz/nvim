@@ -42,7 +42,12 @@ require("blink.cmp").setup({
 
   completion = {
     documentation = { auto_show = doc },
-    menu = { auto_show = acp },
+    menu = {
+      auto_show = acp,
+      draw = {
+        columns = { { "label", "label_description", gap = 1 }, { "kind" } },
+      },
+    },
     list = {
       selection = { preselect = true, auto_insert = false }
     },
